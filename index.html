@@ -27,15 +27,14 @@ svg{display:block}
 .brand b{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.02em}
 .date{font-size:12px;color:var(--muted);background:#ffffffb8;padding:6px 12px;border:1px solid #eadcef;border-radius:99px;white-space:nowrap}
 
-/* AI notice */
-.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;border:1.5px solid #c9a6de;background:linear-gradient(135deg,#f3e6fb 0,#fdf4ff 55%,#fff8ec 100%);box-shadow:0 8px 24px #6d468820;margin-bottom:14px;position:relative;overflow:hidden}
-.notice:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:repeating-linear-gradient(180deg,var(--purple) 0 10px,#fff 10px 16px)}
-.notice-icon{flex:none;width:38px;height:38px;border-radius:12px;background:var(--purple);display:grid;place-items:center;margin-left:4px}
-.notice-eyebrow{margin:0;font-size:10px;letter-spacing:.18em;color:var(--deep);font-weight:700}
-.notice h2{margin:2px 0 4px;font-size:17px;line-height:1.35;font-family:var(--serif)}
-.notice p{margin:0;font-size:13px;color:#5d476a}
-.notice p+p{margin-top:4px}
-.notice strong{color:var(--deep)}
+.sim-note{margin:0 2px 8px;font-size:12px;line-height:1.4;color:#a898b0;font-weight:400}
+.now{margin:0 0 18px}
+.now-live{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px;font-weight:700;color:var(--deep)}
+.now-photo{margin:0 0 12px;line-height:0;background:#f4edf7;border-radius:18px;overflow:hidden}
+.now-photo img{width:100%;height:auto;display:block;object-fit:contain}
+.now h1{font-family:var(--serif);font-size:32px;line-height:1.25;margin:0 0 8px}
+.now-story{margin:0;font-size:17px;line-height:1.65;color:#5e4967}
+.now-photo.ph{aspect-ratio:4/3;min-height:220px}
 
 .layout{display:block}
 
@@ -43,7 +42,7 @@ svg{display:block}
 .map-card{border:1px solid #e6d6ec;background:#fffdffec;border-radius:22px;box-shadow:0 12px 32px #61457014;padding:14px 12px 12px}
 .map-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;padding:0 4px}
 .eyebrow{font-size:10px;letter-spacing:.18em;color:#9877a6;text-transform:uppercase}
-.map-head h1{font-family:var(--serif);font-size:23px;margin:2px 0 0;line-height:1.25}
+.map-head h2{font-family:var(--serif);font-size:23px;margin:2px 0 0;line-height:1.25;font-weight:600}
 .pill{display:inline-flex;align-items:center;gap:7px;background:#f1e7f5;border-radius:99px;padding:6px 11px;font-size:12px;color:#704c81;font-weight:600}
 .pulse{width:7px;height:7px;background:#e0a93c;border-radius:50%;box-shadow:0 0 0 4px #e0a93c33;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px #e0a93c10}}
@@ -111,6 +110,10 @@ svg{display:block}
 .card{position:relative;background:var(--paper);border-radius:6px;box-shadow:0 8px 22px #4b315724,0 1px 0 #fff inset;overflow:hidden;border:1px solid #ecdcc9}
 .card:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(135deg,#8f62ad 0 12px,#fffaf5 12px 18px,#e98aa8 18px 30px,#fffaf5 30px 36px);z-index:2}
 .item.current .card{border-color:var(--gold);box-shadow:0 0 0 3px #dcaa4440,0 14px 30px #4b315733}
+.item.current h3{font-size:26px}
+.item.current .story{font-size:16.5px}
+.item.current .badge{font-size:12px}
+.item.current .here{font-size:14px;padding:5px 12px}
 .photo{position:relative;margin:14px 12px 0;border:6px solid #fff;box-shadow:0 2px 8px #4b315722;background:#f4edf7;line-height:0}
 .photo img{width:100%;height:auto;object-fit:contain}
 .photo.photo-full{margin-top:52px}
@@ -180,10 +183,8 @@ svg{display:block}
 .plan-note{font-size:12px;color:var(--muted);margin:2px 0 12px}
 .plan-grid{display:grid;grid-template-columns:1fr;gap:8px;font-size:13px;color:#5e4967;padding-bottom:16px}
 .plan-grid div{padding:9px 11px;background:#faf4fc;border-radius:11px}
-.footer{margin-top:26px;border-top:1px dashed #cdb3dc;padding-top:16px;text-align:center;color:#8e7a95;font-size:11px;line-height:1.7}
-.footer .ft-notice{display:inline-block;max-width:640px;text-align:left;border:1.5px solid #c9a6de;border-radius:14px;background:linear-gradient(135deg,#f3e6fb,#fff8ec);padding:11px 14px;margin-bottom:12px;color:#5d476a;font-size:12.5px}
-.footer .ft-notice b{color:var(--deep);display:block;margin-bottom:2px;font-size:13px}
-.footer p{margin:2px 0}
+.footer{margin-top:26px;border-top:1px dashed #cdb3dc;padding-top:14px;text-align:center;color:#a898b0;font-size:12px;line-height:1.5}
+.footer p{margin:0}
 
 
 /* no-photo placeholder: lavender/cream airmail panel with brand flower seal */
@@ -214,14 +215,18 @@ svg{display:block}
 /* neutral note */
 .neutral{margin:0;color:#8a7590;font-size:12.5px;font-style:italic}
 
-@media(min-width:560px){.widgets{grid-template-columns:1fr 1fr}.plan-grid{grid-template-columns:1fr 1fr}.map-head h1{font-size:26px}}
+@media(min-width:560px){.widgets{grid-template-columns:1fr 1fr}.plan-grid{grid-template-columns:1fr 1fr}.map-head h2{font-size:26px}.now h1{font-size:36px}}
 @media(min-width:960px){
  .wrap{padding-top:22px}
  .layout{display:grid;grid-template-columns:minmax(440px,1fr) minmax(0,560px);gap:28px;align-items:start}
  .stage{position:sticky;top:16px}
  .journal{margin-top:0}
  .widgets{grid-template-columns:1fr 1fr}
- .notice{padding:16px 22px}.notice h2{font-size:19px}.notice p{font-size:14px}
+ .now{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);grid-template-rows:auto auto auto;column-gap:32px;align-items:start;margin-bottom:26px}
+ .now-photo{grid-column:1;grid-row:1 / span 3;margin:0;align-self:start}
+ .now-live{grid-column:2;grid-row:1}
+ .now h1{grid-column:2;grid-row:2;font-size:42px}
+ .now-story{grid-column:2;grid-row:3}
  .plan{grid-column:1/-1}
 }
 @media(max-width:380px){.pm{width:80px;left:-48px;top:-12px}.cbody .badge,.cbody h3{padding-right:62px}}
@@ -236,20 +241,18 @@ svg{display:block}
   <div class="date" id="today-label">旅程準備中</div>
 </header>
 
-<section class="notice" role="note" aria-label="AI 模擬旅程聲明">
-  <div class="notice-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z" opacity=".85"/></svg></div>
-  <div>
-    <p class="notice-eyebrow">AI SIMULATION · NOT A REAL TRIP</p>
-    <h2>這是 AI 模擬的虛構旅程，不是真實行程</h2>
-    <p>花餅花花的聖誕旅行，是由 AI 為角色設計的<strong>想像旅程</strong>：<strong>不是即時行程，也不是真實的航班或位置追蹤</strong>。花花「現在在哪裡」是依照台灣時間模擬出來的，頁面上的航班、時間與地點都只是故事設定，並沒有任何真實的出行或訂位。</p>
-    <p>若你想規劃自己的旅行，請另外查證最新的班表與營業時間。</p>
-  </div>
+<p class="sim-note">這是一份 AI 模擬的旅行地圖</p>
+<section class="now" id="now" aria-label="花花現在在哪裡">
+  <p class="now-live"><i class="pulse" aria-hidden="true"></i><span id="now-live">旅程即將開始</span></p>
+  <figure class="now-photo" id="now-photo"></figure>
+  <h1 id="now-title"></h1>
+  <p class="now-story" id="now-story"></p>
 </section>
 
 <div class="layout">
 <section class="stage" aria-label="花餅花花世界旅行地圖">
   <div class="map-card">
-    <div class="map-head"><div><div class="eyebrow">INSPIRATION ON THE MOVE · AI SIM</div><h1>花花現在在哪裡？</h1></div><span class="pill"><i class="pulse"></i><span id="live-state">旅程即將開始</span></span></div>
+    <div class="map-head"><div><div class="eyebrow">INSPIRATION ON THE MOVE · AI SIM</div><h2>花花現在在哪裡？</h2></div><span class="pill"><i class="pulse"></i><span id="live-state">旅程即將開始</span></span></div>
     <div class="map-area" id="map-area">
       <svg class="map-svg" id="map" viewBox="480 10 420 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="地圖：高雄、首爾、布拉格、赫爾辛基、Levi 與羅瓦涅米的模擬旅行路線與花花目前位置（AI 模擬）">
         <path class="graticule" d="M0 125H1000M0 250H1000M250 0V500M500 0V500M750 0V500"/>
@@ -292,10 +295,7 @@ svg{display:block}
 </div>
 
 <footer class="footer">
-  <div class="ft-notice"><b>✦ AI 模擬旅程聲明</b>本頁是 AI 為花餅花花設計的虛構旅程，並非真實行程，也不是即時航班或位置追蹤。所有時間、航班與地點皆為故事設定，花花的位置是依台灣時間模擬而來。</div>
-  <p>花餅花花 HANA BING · An Original Character by Colorflower Say</p>
-  <p>這是花花的虛構旅行計畫；班表、營業時間與接駁可能調整，出發前請重新確認。</p>
-  <p>景點場景為 AI 生成的風格化故事插畫，非官方照片或宣傳素材；景點名稱僅用於識別故事地點。本網站與相關景點、品牌及業者無隸屬或合作關係。</p>
+  <p>花餅花花 HANA BING · 這是一份 AI 模擬的旅行地圖</p>
 </footer>
 </main>
 
@@ -538,12 +538,36 @@ function updateCountdown(i,now){
   <div class="cd-boxes"><div><b>${d}</b><span>天</span></div><div><b>${p(h)}</b><span>時</span></div><div><b>${p(m)}</b><span>分</span></div><div><b>${p(sc)}</b><span>秒</span></div></div>`;
 }
 
+/* ---------- current-stop hero (same state text as the journal card) ---------- */
+let nowSig='';
+function renderNow(i,s,st){
+  $('now-live').textContent=st.live;
+  const sig=i+'|'+s.k;
+  if(sig===nowSig)return;
+  nowSig=sig;
+  $('now-title').textContent=st.title;
+  $('now-story').textContent=st.story||st.note||'';
+  const img=IMG[s.k],photo=$('now-photo');
+  if(img){
+    photo.className='now-photo';
+    photo.removeAttribute('role');
+    photo.removeAttribute('aria-label');
+    photo.innerHTML=`<img src="assets/${esc(img)}" alt="${esc(st.alt||'')}" />`;
+  }else{
+    photo.className='now-photo ph';
+    photo.setAttribute('role','img');
+    photo.setAttribute('aria-label','此站沒有對應的場景圖，以品牌印章代替');
+    photo.innerHTML=phInner;
+  }
+}
+
 /* ---------- main tick ---------- */
 let lastI=-1;
 function tick(){
   const now=nowMs(),i=segIndex(now),s=SEG[i],st=states[s.k];
   $('today-label').textContent=dtf(TW,{month:'long',day:'numeric',weekday:'short'}).format(now)+' · 台灣時間';
   $('live-state').textContent=st.live;
+  renderNow(i,s,st);
   lastPos=posOf(i,now);
   const prog=s.t==='place'?s.wp:s.leg;
   if(i!==lastI||prog!==lastProgress){lastProgress=prog;renderPins()}
