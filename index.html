@@ -27,14 +27,7 @@ svg{display:block}
 .brand b{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.02em}
 .date{font-size:12px;color:var(--muted);background:#ffffffb8;padding:6px 12px;border:1px solid #eadcef;border-radius:99px;white-space:nowrap}
 
-.sim-note{margin:0 2px 8px;font-size:12px;line-height:1.4;color:#a898b0;font-weight:400}
-.now{margin:0 0 18px}
-.now-live{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px;font-weight:700;color:var(--deep)}
-.now-photo{margin:0 0 12px;line-height:0;background:#f4edf7;border-radius:18px;overflow:hidden}
-.now-photo img{width:100%;height:auto;display:block;object-fit:contain}
-.now h1{font-family:var(--serif);font-size:32px;line-height:1.25;margin:0 0 8px}
-.now-story{margin:0;font-size:17px;line-height:1.65;color:#5e4967}
-.now-photo.ph{aspect-ratio:4/3;min-height:220px}
+.sim-note{margin:2px 4px 8px;font-size:12px;line-height:1.4;color:#a898b0;font-weight:400}
 
 .layout{display:block}
 
@@ -42,7 +35,7 @@ svg{display:block}
 .map-card{border:1px solid #e6d6ec;background:#fffdffec;border-radius:22px;box-shadow:0 12px 32px #61457014;padding:14px 12px 12px}
 .map-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;padding:0 4px}
 .eyebrow{font-size:10px;letter-spacing:.18em;color:#9877a6;text-transform:uppercase}
-.map-head h2{font-family:var(--serif);font-size:23px;margin:2px 0 0;line-height:1.25;font-weight:600}
+.map-head h1{font-family:var(--serif);font-size:23px;margin:2px 0 0;line-height:1.25;font-weight:600}
 .pill{display:inline-flex;align-items:center;gap:7px;background:#f1e7f5;border-radius:99px;padding:6px 11px;font-size:12px;color:#704c81;font-weight:600}
 .pulse{width:7px;height:7px;background:#e0a93c;border-radius:50%;box-shadow:0 0 0 4px #e0a93c33;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px #e0a93c10}}
@@ -215,18 +208,13 @@ svg{display:block}
 /* neutral note */
 .neutral{margin:0;color:#8a7590;font-size:12.5px;font-style:italic}
 
-@media(min-width:560px){.widgets{grid-template-columns:1fr 1fr}.plan-grid{grid-template-columns:1fr 1fr}.map-head h2{font-size:26px}.now h1{font-size:36px}}
+@media(min-width:560px){.widgets{grid-template-columns:1fr 1fr}.plan-grid{grid-template-columns:1fr 1fr}.map-head h1{font-size:26px}}
 @media(min-width:960px){
  .wrap{padding-top:22px}
  .layout{display:grid;grid-template-columns:minmax(440px,1fr) minmax(0,560px);gap:28px;align-items:start}
  .stage{position:sticky;top:16px}
  .journal{margin-top:0}
  .widgets{grid-template-columns:1fr 1fr}
- .now{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);grid-template-rows:auto auto auto;column-gap:32px;align-items:start;margin-bottom:26px}
- .now-photo{grid-column:1;grid-row:1 / span 3;margin:0;align-self:start}
- .now-live{grid-column:2;grid-row:1}
- .now h1{grid-column:2;grid-row:2;font-size:42px}
- .now-story{grid-column:2;grid-row:3}
  .plan{grid-column:1/-1}
 }
 @media(max-width:380px){.pm{width:80px;left:-48px;top:-12px}.cbody .badge,.cbody h3{padding-right:62px}}
@@ -241,18 +229,11 @@ svg{display:block}
   <div class="date" id="today-label">旅程準備中</div>
 </header>
 
-<p class="sim-note">這是一份 AI 模擬的旅行地圖</p>
-<section class="now" id="now" aria-label="花花現在在哪裡">
-  <p class="now-live"><i class="pulse" aria-hidden="true"></i><span id="now-live">旅程即將開始</span></p>
-  <figure class="now-photo" id="now-photo"></figure>
-  <h1 id="now-title"></h1>
-  <p class="now-story" id="now-story"></p>
-</section>
-
 <div class="layout">
 <section class="stage" aria-label="花餅花花世界旅行地圖">
   <div class="map-card">
-    <div class="map-head"><div><div class="eyebrow">INSPIRATION ON THE MOVE · AI SIM</div><h2>花花現在在哪裡？</h2></div><span class="pill"><i class="pulse"></i><span id="live-state">旅程即將開始</span></span></div>
+    <div class="map-head"><div><div class="eyebrow">INSPIRATION ON THE MOVE · AI SIM</div><h1>花花現在在哪裡？</h1></div><span class="pill"><i class="pulse"></i><span id="live-state">旅程即將開始</span></span></div>
+    <p class="sim-note">這是一趟 AI 模擬旅行</p>
     <div class="map-area" id="map-area">
       <svg class="map-svg" id="map" viewBox="480 10 420 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="地圖：高雄、首爾、布拉格、赫爾辛基、Levi 與羅瓦涅米的模擬旅行路線與花花目前位置（AI 模擬）">
         <path class="graticule" d="M0 125H1000M0 250H1000M250 0V500M500 0V500M750 0V500"/>
@@ -280,7 +261,7 @@ svg{display:block}
 <details class="plan">
   <summary>花花的聖誕旅行｜班表規劃參考（故事設定）</summary>
   <div class="eyebrow">DRAFT ROUTE · NOT BOOKED</div>
-  <p class="plan-note"><strong>這是花花的故事旅程，不是即時航班追蹤；日期依當地日曆，時刻統一換算為台灣時間（UTC+8），皆為預定或約略。</strong><br>以下航班與住宿安排皆為故事設定，並非已訂機票或住宿；出發前請重新查核實際資訊。</p>
+  <p class="plan-note">這是一趟 AI 模擬旅行</p>
   <div class="plan-grid">
     <div>✈ <b>12/11 高雄 → 首爾</b>｜EVA Air BR146 06:50–09:45（台灣時間），直飛約 2 小時 55 分。首爾住三晚：清溪川散步、聖水洞 SEVY HAUS 織圍巾、景福宮、東大門／弘大、咖啡、烤肉與夜景。</div>
     <div>✈ <b>12/14 首爾 → 布拉格</b>｜Korean Air KE969 09:50–23:20（台灣時間），直飛約 13 小時 30 分。布拉格住三晚：老城廣場、查理大橋、城堡區，留時間慢慢喝咖啡看冬日街景。</div>
@@ -538,36 +519,12 @@ function updateCountdown(i,now){
   <div class="cd-boxes"><div><b>${d}</b><span>天</span></div><div><b>${p(h)}</b><span>時</span></div><div><b>${p(m)}</b><span>分</span></div><div><b>${p(sc)}</b><span>秒</span></div></div>`;
 }
 
-/* ---------- current-stop hero (same state text as the journal card) ---------- */
-let nowSig='';
-function renderNow(i,s,st){
-  $('now-live').textContent=st.live;
-  const sig=i+'|'+s.k;
-  if(sig===nowSig)return;
-  nowSig=sig;
-  $('now-title').textContent=st.title;
-  $('now-story').textContent=st.story||st.note||'';
-  const img=IMG[s.k],photo=$('now-photo');
-  if(img){
-    photo.className='now-photo';
-    photo.removeAttribute('role');
-    photo.removeAttribute('aria-label');
-    photo.innerHTML=`<img src="assets/${esc(img)}" alt="${esc(st.alt||'')}" />`;
-  }else{
-    photo.className='now-photo ph';
-    photo.setAttribute('role','img');
-    photo.setAttribute('aria-label','此站沒有對應的場景圖，以品牌印章代替');
-    photo.innerHTML=phInner;
-  }
-}
-
 /* ---------- main tick ---------- */
 let lastI=-1;
 function tick(){
   const now=nowMs(),i=segIndex(now),s=SEG[i],st=states[s.k];
   $('today-label').textContent=dtf(TW,{month:'long',day:'numeric',weekday:'short'}).format(now)+' · 台灣時間';
   $('live-state').textContent=st.live;
-  renderNow(i,s,st);
   lastPos=posOf(i,now);
   const prog=s.t==='place'?s.wp:s.leg;
   if(i!==lastI||prog!==lastProgress){lastProgress=prog;renderPins()}
