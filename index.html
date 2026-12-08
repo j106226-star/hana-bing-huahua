@@ -113,6 +113,8 @@ svg{display:block}
 .item.current .card{border-color:var(--gold);box-shadow:0 0 0 3px #dcaa4440,0 14px 30px #4b315733}
 .photo{position:relative;margin:14px 12px 0;border:6px solid #fff;box-shadow:0 2px 8px #4b315722;background:#f4edf7;line-height:0}
 .photo img{width:100%;height:auto;object-fit:contain}
+.photo.photo-full{margin-top:52px}
+.photo.photo-full img{max-height:none;object-fit:contain;object-position:center top}
 .scene-caption{position:absolute;left:8px;top:8px;padding:4px 9px;border-radius:99px;background:#fffdf0ec;color:#60436e;font-size:11px;font-weight:700;box-shadow:0 2px 8px #44224e24;line-height:1.4}
 .cbody{position:relative;padding:12px 14px 14px}
 .cbody .badge,.cbody h3{padding-right:70px}
@@ -370,7 +372,9 @@ const SEG=[
 ];
 /* images: only pictures that really show the place/activity of the card.
    pack = packing at home; airport = Kaohsiung 小港 airport gate; flights = in the plane;
-   seoul* = the matching Seoul sightseeing scene. Everything else has no matching picture -> placeholder. */
+   seoul* = the matching Seoul sightseeing scene.
+   helsinki and helTransfer = Helsinki Airport arrivals hall (uncropped portrait).
+   Everything else has no matching picture -> placeholder. */
 const IMG={
  pack:'scene-packing-web.png',
  airport:'scene-airport-closed-web.png',
@@ -383,6 +387,8 @@ const IMG={
  seoulKimchi:'scene-seoul-kimchi-web.jpg',
  seoulBbq:'scene-seoul-bbq-web.jpg',
  seoulNamsan:'scene-seoul-namsan-web.jpg',
+ helsinki:'scene-helsinki-airport-web.jpg',
+ helTransfer:'scene-helsinki-airport-web.jpg',
  flight2:'scene-flight-web.png',
  flight3:'scene-flight-web.png',
  flight4:'scene-flight-web.png',
@@ -477,7 +483,7 @@ function buildCards(){
     const story=st.story?`<p class="story">${esc(st.story)}</p>`:(st.note?`<p class="neutral">${esc(st.note)}</p>`:'');
     const nextLine=s.k==='returnHomeFlight'?`${esc(st.next)}・${fFull(E.arriveKaohsiung,TW)}（台灣時間）抵達`:esc(st.next);
     if(s.t==='place'){
-      const photo=img?`<figure class="photo" style="margin-bottom:0"><img loading="lazy" decoding="async" src="assets/${esc(img)}" alt="${esc(st.alt)}" /></figure>`
+      const photo=img?`<figure class="photo${img==='scene-helsinki-airport-web.jpg'?' photo-full':''}" style="margin-bottom:0"><img loading="lazy" decoding="async" src="assets/${esc(img)}" alt="${esc(st.alt)}" /></figure>`
                      :`<div class="photo ph" role="img" aria-label="此站沒有對應的場景圖，以品牌印章代替">${phInner}</div>`;
       return `<li class="item future" id="${id}" data-i="${i}">
       <article class="card"><span class="here"><i></i>花花在這裡</span><span class="stamped">已蓋章</span>
