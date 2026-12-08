@@ -320,6 +320,7 @@ const states={
       flight2:{latlon:coords.seoul,badge:'IN THE AIR · ICN → PRG',scene:'scene-flight-web.png',alt:'花花坐在飛機窗邊看雲',title:'飛往布拉格途中',story:'花花搭上直飛航班，帶著剛織好的圍巾飛向布拉格，空中時間約 13 小時 30 分。',next:'布拉格・捷克',live:'飛往布拉格'},
       prague:{latlon:coords.prague,badge:'CZECHIA · PRAGUE',scene:'scene-helsinki-web.png',alt:'花花在歐洲城市散步的旅行插畫',title:'布拉格・慢慢探索老城',story:'花花在布拉格停留三晚，沿著老城廣場、查理大橋和城堡區散步，找一間咖啡館休息、感受冬日街景。',next:'赫爾辛基・芬蘭',live:'布拉格探索中'},
       flight3:{latlon:coords.prague,badge:'IN THE AIR · PRG → HEL',scene:'scene-flight-web.png',alt:'花花坐在飛機窗邊看雲',title:'短程飛往赫爾辛基',story:'花花搭乘 Finnair 直飛赫爾辛基，航程約 2 小時 15 分。',next:'赫爾辛基・芬蘭',live:'飛往赫爾辛基'},
+      helsinkiAirport:{latlon:coords.helsinki,badge:'FINLAND · HELSINKI',alt:'花花穿著冬衣抵達赫爾辛基機場',title:'赫爾辛基・抵達機場',story:'花花剛降落赫爾辛基機場，準備前往市區散步、喝咖啡。',next:'Levi・Kittilä',live:'赫爾辛基剛落地'},
       helsinki:{latlon:coords.helsinki,badge:'FINLAND · HELSINKI',scene:'scene-helsinki-web.png',alt:'花花穿著冬衣抵達赫爾辛基',title:'赫爾辛基・城市散步',story:'花花穿大衣和圍巾，在赫爾辛基市區散步、喝咖啡，先適應北國的冷空氣。',next:'Levi・Kittilä',live:'赫爾辛基散步中'},
       flight4:{latlon:coords.helsinki,badge:'IN THE AIR · HEL → KTT',scene:'scene-flight-web.png',alt:'花花搭乘小飛機前往雪地',title:'飛往拉普蘭雪地',story:'花花搭上 AY587，約 1 小時 35 分後抵達 Kittilä，再搭機場巴士前往 Levi。',next:'Levi・Kittilä',live:'飛往 Kittilä'},
       levi:{latlon:coords.kittila,badge:'FINLAND · LEVI',scene:'scene-helsinki-web.png',alt:'花花穿著冬衣在拉普蘭雪地',title:'Levi・雪地慢旅行',story:'花花把三天排得剛剛好：先熟悉雪地、試滑雪或雪橇，再去拜訪馴鹿或搭雪橇（依當日營運），晚上裹著圍巾喝咖啡、看看有沒有極光。冷了就縮進大衣裡休息。',next:'羅瓦涅米・聖誕老人村',live:'Levi 雪地探索中'},
@@ -337,6 +338,7 @@ const TZ={khh:'Asia/Taipei',seoul:'Asia/Seoul',prague:'Europe/Prague',helsinki:'
 const PN={khh:'高雄',seoul:'首爾',prague:'布拉格',helsinki:'赫爾辛基',kittila:'Levi',rovaniemi:'羅瓦涅米'};
 const TW='Asia/Taipei';
 const SANTA=Date.parse('2026-12-25T08:00:00+02:00');
+const HEL_DOWNTOWN=Date.parse('2026-12-17T18:00:00+02:00');
 /* same timeline & logic as the original page */
 /* timeline segments; same time logic as the latest repo page (incl. Seoul sub-stops by Seoul local time) */
 const S=(iso)=>Date.parse(iso);
@@ -356,7 +358,8 @@ const SEG=[
  {k:'flight2',t:'move',leg:1,start:E.leaveSeoul,from:'seoul',to:'prague'},
  {k:'prague',t:'place',at:'prague',wp:2,start:E.arrivePrague,city:'PRAGUE',arr:true},
  {k:'flight3',t:'move',leg:2,start:E.leavePrague,from:'prague',to:'helsinki'},
- {k:'helsinki',t:'place',at:'helsinki',wp:3,start:E.arriveHelsinki,city:'HELSINKI',arr:true},
+ {k:'helsinkiAirport',t:'place',at:'helsinki',wp:3,start:E.arriveHelsinki,city:'HELSINKI',arr:true},
+ {k:'helsinki',t:'place',at:'helsinki',wp:3,start:HEL_DOWNTOWN,city:'HELSINKI'},
  {k:'flight4',t:'move',leg:3,start:E.leaveHelsinki,from:'helsinki',to:'kittila'},
  {k:'levi',t:'place',at:'kittila',wp:4,start:E.arriveKittila,city:'LEVI',arr:true},
  {k:'bus',t:'move',leg:4,start:E.leaveLevi,from:'kittila',to:'rovaniemi'},
@@ -373,7 +376,7 @@ const SEG=[
 /* images: only pictures that really show the place/activity of the card.
    pack = packing at home; airport = Kaohsiung 小港 airport gate; flights = in the plane;
    seoul* = the matching Seoul sightseeing scene.
-   helsinki and helTransfer = Helsinki Airport arrivals hall (uncropped portrait).
+   helsinkiAirport = Helsinki Airport arrivals hall, only the first hours after landing.
    Everything else has no matching picture -> placeholder. */
 const IMG={
  pack:'scene-packing-web.png',
@@ -387,8 +390,7 @@ const IMG={
  seoulKimchi:'scene-seoul-kimchi-web.jpg',
  seoulBbq:'scene-seoul-bbq-web.jpg',
  seoulNamsan:'scene-seoul-namsan-web.jpg',
- helsinki:'scene-helsinki-airport-web.jpg',
- helTransfer:'scene-helsinki-airport-web.jpg',
+ helsinkiAirport:'scene-helsinki-airport-web.jpg',
  flight2:'scene-flight-web.png',
  flight3:'scene-flight-web.png',
  flight4:'scene-flight-web.png',
