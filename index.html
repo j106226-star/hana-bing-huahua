@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6edfa" />
+  <meta name="description" content="花餅花花（暱稱花花）是一朵由花、色彩與水晶礦物孕育而生的小精靈，正展開一趟聖誕世界旅行。" />
+  <title>花餅花花｜花花的聖誕旅行</title>
+  <style>
+    :root{--ink:#44224e;--purple:#8f62ad;--lav:#d9c2eb;--muted:#806d86;--gold:#dcaa44}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:radial-gradient(ellipse at 75% 0%,#fff 0,#f6eff9 45%,#f1e9f5 100%);min-height:100vh}
+    .wrap{width:min(1180px,100% - 32px);margin:0 auto;padding:22px 0 32px}header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:44px;height:44px;border-radius:16px;background:linear-gradient(145deg,#eddbf7,#b88ed3);display:grid;place-items:center;font-size:26px;box-shadow:0 7px 18px #87629b2b}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.15em}.brand b{font-family:Georgia,serif;font-size:22px;font-weight:500}.date{font-size:13px;color:var(--muted);background:#ffffffb8;padding:10px 14px;border:1px solid #eadcef;border-radius:99px}
+    .map-card{border:1px solid #e8d9ed;background:#fffdffdf;border-radius:24px;box-shadow:0 12px 34px #61457012;padding:18px 20px 12px;overflow:visible}.section-top{display:flex;justify-content:space-between;align-items:start;gap:8px;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:.18em;color:#9877a6;text-transform:uppercase}.section-top h1{font-size:clamp(22px,3vw,32px);margin:5px 0 0;letter-spacing:.03em}.map-note{font-size:12px;color:var(--muted);margin:7px 0 0}.pill{display:inline-flex;align-items:center;gap:7px;width:max-content;background:#f1e7f5;border-radius:99px;padding:7px 11px;font-size:12px;color:#704c81}.pulse{width:7px;height:7px;background:#c690d3;border-radius:50%;box-shadow:0 0 0 4px #c690d322}
+    .map-area{position:relative;margin:5px -4px 0}.map-svg{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:18px;background:linear-gradient(180deg,#f7f5fb,#eaf3f7)}.graticule{fill:none;stroke:#fff;stroke-width:1.2;opacity:.72}.country{fill:#e7dceb;stroke:#fffdfd;stroke-width:.75;vector-effect:non-scaling-stroke;stroke-linejoin:round}.country:nth-of-type(3n){fill:#e3d9e9}.country:hover{fill:#d8c4e4}.route{fill:none;stroke:#a77db9;stroke-width:2.3;stroke-dasharray:5 7;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.9}.route-active{fill:none;stroke:#c295cf;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}.pin circle{fill:#fff;stroke:#9c6db2;stroke-width:2.2;vector-effect:non-scaling-stroke}.pin .halo{fill:#f1d778;opacity:.28;stroke:none}.pin text{font:600 13px system-ui,sans-serif;fill:#593d66;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.marker{position:absolute;z-index:4;width:clamp(40px,4.7vw,56px);height:clamp(40px,4.7vw,56px);padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-76%);filter:drop-shadow(0 4px 4px #65447938);transition:left .9s ease,top .9s ease}.marker img{display:block;width:100%;height:100%;object-fit:contain;animation:sway 2.6s ease-in-out infinite;transform-origin:50% 84%}.marker:hover img,.marker:focus-visible img{animation-duration:1.15s}.marker:focus-visible{outline:2px solid #9d6ab6;border-radius:50%;outline-offset:4px}@keyframes sway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-4px)}}
+    .story-card{position:absolute;z-index:5;width:264px;max-width:min(264px,calc(100vw - 70px));padding:10px;border:1px solid #eadcf0;border-radius:17px;background:#fffdfd;box-shadow:0 12px 32px #4b315729;animation:pop .18s ease-out}.story-card[hidden]{display:none}.story-card.anchor-left{transform:translateX(-100%)}.story-card.anchor-right{transform:translateX(0)}.story-card:after{content:"";position:absolute;top:17px;right:-7px;width:13px;height:13px;background:#fffdfd;border-top:1px solid #eadcf0;border-right:1px solid #eadcf0;transform:rotate(45deg)}.story-card.anchor-right:after{right:auto;left:-7px;transform:rotate(225deg)}@keyframes pop{from{opacity:0}to{opacity:1}}.card-close{position:absolute;right:16px;top:16px;z-index:1;width:28px;height:28px;border:0;border-radius:50%;background:#ffffffdf;color:#755181;font-size:19px;cursor:pointer}.card-badge{font-size:10px;letter-spacing:.1em;color:#89659a;text-transform:uppercase;margin:0 27px 5px 0}.card-scene{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:11px;background:#f4edf7;margin-bottom:9px}.story-card h2{font-size:16px;margin:0 24px 6px 0;line-height:1.35}.story-card p{margin:0;color:#725c78;font-size:12px;line-height:1.55}.card-next{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #f0e7f2;margin-top:9px;padding-top:8px;font-size:11px}.card-next span{color:#97849e}.card-next strong{text-align:right;font-weight:600}.map-legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:11px;padding:8px 2px 1px}.legend-dot{display:inline-block;width:8px;height:8px;background:#d6b8e5;border-radius:50%;margin-right:5px}.legend-dot.now{background:#efca6c}.route-caption{margin-left:auto}.journey-strip{display:flex;justify-content:center;align-items:center;gap:12px;margin:14px auto 0;color:#765a80;font-size:13px}.journey-strip b{font-weight:600}.journey-strip .arrow{color:#b18abc}.footer{margin-top:10px;text-align:center;color:#9a879e;font-size:10px}
+    @media(max-width:700px){.wrap{width:min(100% - 18px,600px);padding-top:12px}.map-card{padding:14px 10px 10px;border-radius:20px}.map-svg{aspect-ratio:1.35/1}.date{font-size:11px;padding:8px 10px}.brand small{font-size:9px}.brand b{font-size:18px}.brand-mark{width:38px;height:38px}.section-top{align-items:center}.section-top h1{font-size:22px}.map-note{font-size:11px}.story-card{position:fixed;left:50%!important;top:auto!important;bottom:14px;width:min(330px,calc(100vw - 24px));max-width:none;transform:translateX(-50%)!important;z-index:20}.story-card:after{display:none}.map-legend{gap:9px;font-size:10px}.route-caption{margin-left:0}.journey-strip{gap:7px;font-size:11px;flex-wrap:wrap;margin-top:11px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand"><div class="brand-mark">✿</div><div><small>An Original Character by Colorflower Say</small><b>花餅花花 HANA BING</b></div></div>
+      <div class="date" id="today-label">旅程準備中</div>
+    </header>
+    <section class="map-card" aria-label="花餅花花世界旅行地圖">
+      <div class="section-top"><div><div class="eyebrow">INSPIRATION ON THE MOVE</div><h1>花花現在在哪裡？</h1><p class="map-note">正式名稱花餅花花，暱稱花花｜一朵由花、色彩與水晶礦物孕育而生的小精靈。點一下看看牠正在做什麼。</p></div><span class="pill"><i class="pulse"></i><span id="live-state">旅程即將開始</span></span></div>
+      <div class="map-area" id="map-area">
+        <svg class="map-svg" id="world-map" viewBox="0 0 1000 500" role="img" aria-label="世界地圖，顯示各國國界以及花花的旅行路線">
+          <defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#f8f5fb"/><stop offset="1" stop-color="#edf4f7"/></linearGradient></defs>
+          <rect x="0" y="0" width="1000" height="500" rx="18" fill="url(#sea)"/>
+          <path class="graticule" d="M0 125H1000M0 250H1000M0 375H1000M250 0V500M500 0V500M750 0V500"/>
+          <g id="countries"></g>
+          <path class="route" id="route-future"/>
+          <path class="route-active" id="route-travelled"/>
+          <g class="pin" id="pin-khh"><circle class="halo" r="15"/><circle r="5.5"/><text dx="10" dy="4">高雄・台灣</text></g>
+          <g class="pin" id="pin-seoul"><circle r="5.5"/><text dx="10" dy="-8">首爾</text></g>
+          <g class="pin" id="pin-prg"><circle r="5.5"/><text dx="10" dy="-8">布拉格</text></g>
+          <g class="pin" id="pin-hel"><circle r="5.5"/><text dx="10" dy="-8">赫爾辛基</text></g>
+          <g class="pin" id="pin-ktt"><circle r="5.5"/><text dx="10" dy="-8">Levi・Kittilä</text></g>
+          <g class="pin" id="pin-rvn"><circle r="5.5"/><text dx="10" dy="-8">羅瓦涅米</text></g>
+        </svg>
+        <button class="marker" id="marker" aria-label="點開花餅花花旅行小卡" aria-expanded="false" title="點花花看旅行小卡"><img src="assets/inspiration-bloom-web.png" alt="花餅花花" /></button>
+        <aside class="story-card" id="story-card" hidden role="dialog" aria-live="polite" aria-label="花花現在的旅行小卡">
+          <button class="card-close" id="card-close" aria-label="關閉小卡">×</button>
+          <div class="card-badge" id="card-badge">TAIWAN · KAOHSIUNG</div>
+          <img class="card-scene" id="card-scene" src="assets/scene-packing-web.png" alt="花花在家整理旅行行李" />
+          <h2 id="card-title">高雄・整理行李中</h2>
+          <p id="card-story">花花把小行李收好了，明天早上就要從小港機場出發。</p>
+          <div class="card-next"><span>下一站</span><strong id="card-next">首爾仁川・韓國</strong></div>
+        </aside>
+      </div>
+      <div class="map-legend"><span><i class="legend-dot now"></i>花花目前位置</span><span><i class="legend-dot"></i>接下來的旅程</span><span class="route-caption">國界圖資：Natural Earth · 點花花開啟小卡</span></div>
+    </section>
+    <div class="journey-strip" aria-label="旅程路線"><b>高雄</b><span class="arrow">→</span><b>首爾</b><span class="arrow">→</span><b>布拉格</b><span class="arrow">→</span><b>赫爾辛基</b><span class="arrow">→</span><b>Levi 滑雪</b><span class="arrow">→</span><b>聖誕老人村・12/25</b></div>
+    <section style="margin:18px 2px 0;padding:16px 18px;border:1px solid #e8d9ed;background:#fffdffdf;border-radius:20px" aria-label="花花旅程規劃參考">
+      <div class="eyebrow">DRAFT ROUTE · NOT BOOKED</div><h2 style="font-size:19px;margin:5px 0 10px">花花的聖誕旅行｜班表規劃參考</h2>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 12px">以下為 2026/12/8 查到的公開班表與故事安排，並非已訂機票或住宿；起降時間均為當地時間，出發前請再次確認。</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px;font-size:13px;color:#5e4967">
+        <div>✈ <b>12/9 高雄 → 首爾</b>｜CI164 07:05–10:55，直飛約 2 小時 50 分。首爾散步：清溪川、聖水洞 SEVY HAUS 織圍巾、咖啡、景福宮、東大門／弘大、烤肉與夜景。</div>
+        <div>✈ <b>12/12 首爾 → 布拉格</b>｜KE969 10:50–16:20，直飛約 13 小時 30 分。布拉格停留 4 晚，12/13–15 慢慢逛老城廣場、查理大橋與城堡區。</div>
+        <div>✈ <b>12/16 布拉格 → 赫爾辛基</b>｜Finnair 11:40–14:55，直飛約 2 小時 15 分。赫爾辛基市區停留 3 晚，安排市中心散步與咖啡。</div>
+        <div>✈ <b>12/19 赫爾辛基 → Kittilä</b>｜AY571 06:45–08:20，飛行約 1 小時 35 分；搭機場巴士到 Levi。12/20–22 滑雪、穿大衣摸雪、暖呼呼喝咖啡。</div>
+        <div>🚌 <b>12/23 Levi → 羅瓦涅米</b>｜直達巴士約 2 小時 25 分至 2 小時 50 分；現行資料顯示班次偏下午，抵達後入住休息。</div>
+        <div>🎄 <b>12/25 聖誕老人村</b>｜預定與聖誕老人見面。官方公布 12/24–25 開放 08:00–22:00。</div>
+        <div>✈ <b>12/26 羅瓦涅米 → 赫爾辛基 → 首爾</b>｜AY532 09:10–10:25；接 AY41 17:35 出發、隔日 12:25 抵達首爾。首爾住一晚。</div>
+        <div>✈ <b>12/28 首爾 → 高雄</b>｜預計搭 CI165 中午直飛；回程班次與時間仍須再核對。</div>
+      </div>
+    </section>
+    <div class="footer">花餅花花 HANA BING · An Original Character by Colorflower Say<br>這是花花的虛構旅行計畫；班表、營業時間與接駁可能調整，出發前請重新確認。</div>
+  </main>
+  <script src="assets/countries.js"></script>
+  <script>
+    const $=id=>document.getElementById(id);
+    const events={airport:Date.parse('2026-12-09T04:00:00+08:00'),khhSeoul:Date.parse('2026-12-09T07:05:00+08:00'),arriveSeoul:Date.parse('2026-12-09T10:55:00+09:00'),leaveSeoul:Date.parse('2026-12-12T10:50:00+09:00'),arrivePrague:Date.parse('2026-12-12T16:20:00+01:00'),leavePrague:Date.parse('2026-12-16T11:40:00+01:00'),arriveHelsinki:Date.parse('2026-12-16T14:55:00+02:00'),leaveHelsinki:Date.parse('2026-12-19T06:45:00+02:00'),arriveKittila:Date.parse('2026-12-19T08:20:00+02:00'),leaveLevi:Date.parse('2026-12-23T16:00:00+02:00'),arriveRovaniemi:Date.parse('2026-12-23T18:40:00+02:00'),leaveSanta:Date.parse('2026-12-26T07:30:00+02:00'),departRovaniemi:Date.parse('2026-12-26T09:10:00+02:00'),arriveReturnHelsinki:Date.parse('2026-12-26T10:25:00+02:00'),leaveReturnHelsinki:Date.parse('2026-12-26T17:35:00+02:00'),arriveReturnSeoul:Date.parse('2026-12-27T12:25:00+09:00'),leaveReturnSeoul:Date.parse('2026-12-28T12:00:00+09:00'),arriveKaohsiung:Date.parse('2026-12-28T14:15:00+08:00')};
+    const coords={khh:[120.35,22.57],seoul:[126.45,37.46],prague:[14.43,50.10],helsinki:[24.96,60.32],kittila:[24.85,67.70],rovaniemi:[25.73,66.56]};
+    const project=([lon,lat])=>[(lon+180)/360*1000,(90-lat)/180*500];
+    function drawCountries(){
+      if(!window.COUNTRY_DATA?.features)return;
+      const layer=$('countries'),svgNS='http://www.w3.org/2000/svg';
+      const ringPath=ring=>ring.map((pt,i)=>{const [x,y]=project(pt);return `${i?'L':'M'}${x.toFixed(2)},${y.toFixed(2)}`}).join(' ')+'Z';
+      for(const feature of window.COUNTRY_DATA.features){
+        const geom=feature.geometry;if(!geom)continue;let polygons=[];
+        if(geom.type==='Polygon')polygons=[geom.coordinates];else if(geom.type==='MultiPolygon')polygons=geom.coordinates;else continue;
+        const d=polygons.flatMap(poly=>poly.map(ringPath)).join(' ');if(!d)continue;
+        const path=document.createElementNS(svgNS,'path');path.setAttribute('class','country');path.setAttribute('d',d);path.setAttribute('fill-rule','evenodd');
+        const title=document.createElementNS(svgNS,'title');title.textContent=feature.properties?.NAME_ZHT||feature.properties?.NAME_ZH||feature.properties?.ADMIN||feature.properties?.NAME_EN||'國家';path.appendChild(title);layer.appendChild(path);
+      }
+    }
+    function setPin(id,place){const [x,y]=project(coords[place]);$(id).setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`)}
+    function setRoutes(){const p=[coords.khh,coords.seoul,coords.prague,coords.helsinki,coords.kittila,coords.rovaniemi,coords.helsinki,coords.seoul,coords.khh].map(project);const d=p.map(([x,y],i)=>`${i?'L':'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');$('route-travelled').setAttribute('d','');$('route-future').setAttribute('d',d);
+    }
+    const states={
+      pack:{latlon:coords.khh,badge:'TAIWAN · KAOHSIUNG',scene:'scene-packing-web.png',alt:'花花在家整理旅行行李',title:'高雄・整理行李中',story:'花花把小行李收好了，明天早上 07:05 就要從小港機場出發。',next:'首爾仁川・韓國',live:'準備出發'},
+      airport:{latlon:coords.khh,badge:'KHH · KAOHSIUNG AIRPORT',scene:'scene-airport-closed-web.png',alt:'花花在小港機場，合上的行李箱放在身旁',title:'小港機場・候機中',story:'行李箱乖乖闔好了。花花穿著高雄出發的輕薄外套，在登機口期待地等著 CI164。',next:'首爾仁川・韓國',live:'機場待機中'},
+      flight1:{latlon:coords.khh,badge:'IN THE AIR · KHH → ICN',scene:'scene-flight-web.png',alt:'花花坐在飛機窗邊看雲',title:'飛往首爾途中',story:'花花正在雲朵上飛行，窗外的海和城市慢慢變小了。',next:'首爾仁川・韓國',live:'飛行中'},
+      seoul:{latlon:coords.seoul,badge:'SOUTH KOREA · SEOUL · SEVY HAUS',scene:'scene-yarn-shop-web.png',alt:'花花在聖水洞毛線店織圍巾',title:'首爾・在毛線店織圍巾',story:'花花穿著輕鬆的大衣，在 SEVY HAUS 挑毛線，慢慢織一條送給聖誕老人的圍巾；也去清溪川、景福宮、東大門和咖啡店探險。',next:'布拉格・捷克',live:'首爾旅行中'},
+      flight2:{latlon:coords.seoul,badge:'IN THE AIR · ICN → PRG',scene:'scene-flight-web.png',alt:'花花坐在飛機窗邊看雲',title:'飛往布拉格途中',story:'花花搭上直飛航班，帶著剛織好的圍巾飛向布拉格，空中時間約 13 小時 30 分。',next:'布拉格・捷克',live:'飛往布拉格'},
+      prague:{latlon:coords.prague,badge:'CZECHIA · PRAGUE',scene:'scene-helsinki-web.png',alt:'花花在歐洲城市散步的旅行插畫',title:'布拉格・慢慢探索老城',story:'花花在布拉格停留四晚，沿著老城廣場、查理大橋和城堡區散步，找一間咖啡館休息、感受冬日街景。',next:'赫爾辛基・芬蘭',live:'布拉格探索中'},
+      flight3:{latlon:coords.prague,badge:'IN THE AIR · PRG → HEL',scene:'scene-flight-web.png',alt:'花花坐在飛機窗邊看雲',title:'短程飛往赫爾辛基',story:'花花搭乘 Finnair 直飛赫爾辛基，航程約 2 小時 15 分。',next:'赫爾辛基・芬蘭',live:'飛往赫爾辛基'},
+      helsinki:{latlon:coords.helsinki,badge:'FINLAND · HELSINKI',scene:'scene-helsinki-web.png',alt:'花花穿著冬衣抵達赫爾辛基',title:'赫爾辛基・城市散步',story:'花花穿大衣和圍巾，在赫爾辛基市區散步、喝咖啡，先適應北國的冷空氣。',next:'Levi・Kittilä',live:'赫爾辛基散步中'},
+      flight4:{latlon:coords.helsinki,badge:'IN THE AIR · HEL → KTT',scene:'scene-flight-web.png',alt:'花花搭乘小飛機前往雪地',title:'飛往拉普蘭雪地',story:'花花搭上 AY571，約 1 小時 35 分後抵達 Kittilä，再搭機場巴士前往 Levi。',next:'Levi・Kittilä',live:'飛往 Kittilä'},
+      levi:{latlon:coords.kittila,badge:'FINLAND · LEVI',scene:'scene-helsinki-web.png',alt:'花花穿著冬衣在拉普蘭雪地',title:'Levi・滑雪與摸雪',story:'花花住在 Levi，白天試著滑雪、伸手摸雪，冷了就把自己縮進大衣和圍巾裡，再去咖啡館暖暖身。',next:'羅瓦涅米・聖誕老人村',live:'Levi 雪地探索中'},
+      bus:{latlon:coords.kittila,badge:'BUS · LEVI → ROVANIEMI',scene:'scene-helsinki-web.png',alt:'花花搭巴士穿越拉普蘭冬日森林',title:'巴士穿越拉普蘭',story:'花花搭直達巴士往南，窗外是安靜的雪林，車程約 2 小時 25 分至 2 小時 50 分。',next:'羅瓦涅米・聖誕老人村',live:'巴士旅途中'},
+      rovaniemi:{latlon:coords.rovaniemi,badge:'FINLAND · ROVANIEMI',scene:'scene-helsinki-web.png',alt:'花花在聖誕老人村附近的冬日旅行',title:'羅瓦涅米・聖誕前夜',story:'花花先在羅瓦涅米休息、整理圍巾，明天就要去見聖誕老人了。',next:'12/25 聖誕老人村',live:'抵達羅瓦涅米'},
+      santa:{latlon:coords.rovaniemi,badge:'CHRISTMAS · SANTA CLAUS VILLAGE',scene:'scene-helsinki-web.png',alt:'花花帶著圍巾拜訪聖誕老人',title:'聖誕老人村・送上手織圍巾',story:'聖誕節這天，花花終於見到聖誕老人，把一路織好的圍巾送給他。官方公布 12/24–25 開放時間為 08:00–22:00。',next:'羅瓦涅米機場・回程',live:'正在拜訪聖誕老人'},
+      rvnAirport:{latlon:coords.rovaniemi,badge:'RVN · ROVANIEMI AIRPORT',scene:'scene-airport-closed-web.png',alt:'花花拖著合上的行李箱準備回程',title:'羅瓦涅米機場・準備回家',story:'花花提早離開聖誕老人村，搭車到機場辦理報到，準備搭 AY532 回赫爾辛基。',next:'赫爾辛基・芬蘭',live:'回程報到中'},
+      returnFlight:{latlon:coords.rovaniemi,badge:'RETURN · RVN → HEL → ICN',scene:'scene-flight-web.png',alt:'花花坐在回程飛機上看著雪景',title:'帶著回憶返程',story:'花花先飛回赫爾辛基，再搭 AY41 前往首爾；回程航段和接駁需出發前再次確認。',next:'高雄・台灣',live:'回程途中'},
+      helTransfer:{latlon:coords.helsinki,badge:'HEL · TRANSIT',scene:'scene-helsinki-web.png',alt:'花花在赫爾辛基機場轉機休息',title:'赫爾辛基機場・轉機休息',story:'花花從羅瓦涅米飛回赫爾辛基，在機場休息、喝咖啡，等傍晚飛往首爾的 AY41。',next:'首爾仁川・韓國',live:'赫爾辛基轉機中'},
+      returnSeoul:{latlon:coords.seoul,badge:'SOUTH KOREA · SEOUL',scene:'scene-yarn-shop-web.png',alt:'花花在首爾短暫休息',title:'首爾・回程中途休息',story:'花花在首爾休息一晚，整理旅行照片，隔天再飛回高雄。',next:'高雄小港・台灣',live:'首爾轉機休息中'},
+      home:{latlon:coords.khh,badge:'TAIWAN · KAOHSIUNG',scene:'scene-packing-web.png',alt:'花花旅行回到高雄',title:'回到高雄・旅行日記完成',story:'花花回到高雄，把一路收集的顏色、雪花和故事放進靈感小包包。',next:'下一趟旅行待續',live:'已回到高雄'}
+    };
+    function between(from,to,now,fromPoint,toPoint){const t=Math.max(0,Math.min(1,(now-from)/(to-from)));return [fromPoint[0]+(toPoint[0]-fromPoint[0])*t,fromPoint[1]+(toPoint[1]-fromPoint[1])*t]}
+    function stateAt(now){
+      if(now<events.airport)return {key:'pack',pos:coords.khh};
+      if(now<events.khhSeoul)return {key:'airport',pos:coords.khh};if(now<events.arriveSeoul)return {key:'flight1',pos:between(events.khhSeoul,events.arriveSeoul,now,coords.khh,coords.seoul)};if(now<events.leaveSeoul)return {key:'seoul',pos:coords.seoul};if(now<events.arrivePrague)return {key:'flight2',pos:between(events.leaveSeoul,events.arrivePrague,now,coords.seoul,coords.prague)};if(now<events.leavePrague)return {key:'prague',pos:coords.prague};if(now<events.arriveHelsinki)return {key:'flight3',pos:between(events.leavePrague,events.arriveHelsinki,now,coords.prague,coords.helsinki)};if(now<events.leaveHelsinki)return {key:'helsinki',pos:coords.helsinki};if(now<events.arriveKittila)return {key:'flight4',pos:between(events.leaveHelsinki,events.arriveKittila,now,coords.helsinki,coords.kittila)};if(now<events.leaveLevi)return {key:'levi',pos:coords.kittila};if(now<events.arriveRovaniemi)return {key:'bus',pos:between(events.leaveLevi,events.arriveRovaniemi,now,coords.kittila,coords.rovaniemi)};if(now<Date.parse('2026-12-25T08:00:00+02:00'))return {key:'rovaniemi',pos:coords.rovaniemi};if(now<events.leaveSanta)return {key:'santa',pos:coords.rovaniemi};if(now<events.departRovaniemi)return {key:'rvnAirport',pos:coords.rovaniemi};if(now<events.arriveReturnHelsinki)return {key:'returnFlight',pos:between(events.departRovaniemi,events.arriveReturnHelsinki,now,coords.rovaniemi,coords.helsinki)};if(now<events.leaveReturnHelsinki)return {key:'helTransfer',pos:coords.helsinki};if(now<events.arriveReturnSeoul)return {key:'returnFlight',pos:between(events.leaveReturnHelsinki,events.arriveReturnSeoul,now,coords.helsinki,coords.seoul)};if(now<events.leaveReturnSeoul)return {key:'returnSeoul',pos:coords.seoul};if(now<events.arriveKaohsiung)return {key:'flight1',pos:between(events.leaveReturnSeoul,events.arriveKaohsiung,now,coords.seoul,coords.khh)};return {key:'home',pos:coords.khh};
+    }
+    let cardOpen=false;
+    function placeMarker(pos){const [x,y]=project(pos),marker=$('marker');marker.style.left=(x/10)+'%';marker.style.top=(y/5)+'%';const card=$('story-card');let left=x/10,top=y/5+3.5;card.classList.toggle('anchor-right',left<38);card.classList.toggle('anchor-left',left>=38);if(left>=38)left-=2;else left+=3;card.style.left=`${Math.max(2,Math.min(98,left))}%`;card.style.top=`${Math.max(3,Math.min(76,top))}%`}
+    function showCard(state){$('card-badge').textContent=state.badge;$('card-scene').src=`assets/${state.scene}`;$('card-scene').alt=state.alt;$('card-title').textContent=state.title;$('card-story').textContent=state.story;$('card-next').textContent=state.next;$('story-card').hidden=false;$('marker').setAttribute('aria-expanded','true');cardOpen=true}
+    function hideCard(){$('story-card').hidden=true;$('marker').setAttribute('aria-expanded','false');cardOpen=false}
+    let currentState;
+    function tick(){const now=new Date();currentState=stateAt(now);const state=states[currentState.key];placeMarker(currentState.pos);$('live-state').textContent=state.live;$('today-label').textContent=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'long',day:'numeric',weekday:'short'}).format(now)+' · 台灣時間';if(cardOpen)showCard(state)}
+    drawCountries();setPin('pin-khh','khh');setPin('pin-seoul','seoul');setPin('pin-prg','prague');setPin('pin-hel','helsinki');setPin('pin-ktt','kittila');setPin('pin-rvn','rovaniemi');setRoutes();tick();setInterval(tick,15000);
+    $('marker').addEventListener('click',()=>cardOpen?hideCard():showCard(states[currentState.key]));$('card-close').addEventListener('click',hideCard);
+    document.addEventListener('click',e=>{if(cardOpen&&!e.target.closest('#story-card')&&!e.target.closest('#marker'))hideCard()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cardOpen)hideCard()});
+  </script>
+</body>
+</html>
+
+
